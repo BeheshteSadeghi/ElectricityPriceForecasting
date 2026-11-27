@@ -1,6 +1,28 @@
-# Day-Ahead Electricity Price Forecasting
+# Day-Ahead Electricity Prices
 
-A Python and Streamlit project for forecasting 24 hourly electricity prices from historical observations. The dashboard supports historical backtesting and a CSV export.
+Forecasts 24 hourly prices using historical observations and offers a Streamlit dashboard and CSV export.
+
+[Run the project](#quick-start) · [Verification](#verification) · [Files](#repository-map)
+
+| | |
+| --- | --- |
+| Stack | Python · XGBoost · Streamlit |
+| Entry point | [`forecast.py`](forecast.py) |
+| Focus | electricity-prices · time-series · xgboost · streamlit · backtesting |
+
+## How it works
+
+```mermaid
+flowchart LR
+    A["Solar Hijri market rows"]
+    B["hourly series"]
+    C["lag features"]
+    D["model and baseline"]
+    E["dashboard"]
+    A --> B --> C --> D --> E
+```
+
+## Quick start
 
 ```sh
 python -m pip install -r requirements_streamlit.txt
@@ -18,6 +40,19 @@ For each requested date, training ends before that day begins. Model inputs are 
 
 The existing plots and forecast CSV in the repository document an earlier exploratory run. Use the CLI or dashboard to generate results for the current method. Error metrics are in the original price units provided by the source file.
 
-## Example result
+## Verification
 
-On the final complete day in the bundled sample, XGBoost had a lower MAE than the previous-day baseline (**26,188 vs. 26,512**) and a higher RMSE (**41,006 vs. 40,469**). This check covers one day.
+On the final complete observed day, XGBoost MAE was 26,188 versus 26,512 for the previous-day baseline. Its RMSE was higher.
+
+## Repository map
+
+| Path | Purpose |
+| --- | --- |
+| [`forecast.py`](forecast.py) | Feature and forecasting logic |
+| [`electricity_price_forecast.py`](electricity_price_forecast.py) | CLI |
+| [`app_streamlit.py`](app_streamlit.py) | Dashboard |
+| [`data.csv`](data.csv) | Bundled market data |
+
+## Scope
+
+That comparison covers one day. The baseline can outperform the model on some error measures. Legacy plots record earlier exploratory runs.
